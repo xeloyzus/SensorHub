@@ -36,6 +36,11 @@ def verify_registry_upgrade(db):
     targets = ("24e124725f517900", "24e124725f517844", "24e124725f515337")
     identities = dict(db.execute("SELECT eui,id FROM devices WHERE eui=ANY(%s)", (list(targets),)))
     device = identities[targets[-1]]
+    db.execute(
+        "UPDATE devices d SET building_id=b.id,label='AM103-KEH-Utenfor',room='Utenfor' "
+        "FROM buildings b WHERE d.eui=%s AND b.slug='kjolv-egelands-hus'",
+        (targets[-1],),
+    )
     assert db.execute(
         "SELECT b.slug,d.label,d.room FROM devices d JOIN buildings b ON b.id=d.building_id WHERE d.id=%s",
         (device,),
@@ -63,6 +68,24 @@ def verify_baseline(db, url):
     assert db.execute("SELECT count(*) FROM schema_migrations").fetchone()[0] == len(list(MIGRATIONS.glob("*.sql")))
     assert db.execute("SELECT count(*) FROM devices").fetchone()[0] == 12
     assert db.execute("SELECT count(*) FROM readings").fetchone()[0] == 0
+    registry = dict(db.execute(
+        "SELECT d.eui,b.slug || '|' || d.label || '|' || d.room "
+        "FROM devices d JOIN buildings b ON b.id=d.building_id"
+    ).fetchall())
+    assert registry == {
+        "24e124725f514441": "kjolv-egelands-hus|AM103-KEH-A101|A101",
+        "24e124725f519422": "kjolv-egelands-hus|AM103-KEH-E101|E101",
+        "24e124725f514020": "kjolv-egelands-hus|AM103-KEH-C160|C160",
+        "24e124725f517900": "sis|AM103-SiS-Styrkesal|Styrkesal",
+        "24e124725f517844": "sis|AM103-SiS-Functional-Fitness|Functional Fitness",
+        "24e124725f512512": "kjolv-egelands-hus|AM103-KEH-Biblioteket|Biblioteket",
+        "24e124725f517383": "arne-rettedals-hus|AM103-ARH-Q120|Q120",
+        "24e124725f518499": "arne-rettedals-hus|AM103-ARH-G101|G101",
+        "24e124725f512668": "kjolv-egelands-hus|AM103-KEH-A202|A202",
+        "24e124725f518129": "kjolv-egelands-hus|AM103-KEH-E164|E164",
+        "24e124725f516684": "kjolv-egelands-hus|AM103-KEH-E162|E162",
+        "24e124725f515337": "sis|AM103-SiS-Gruppetimesal|Gruppetimesal",
+    }
     assert not db.execute(
         "SELECT 1 FROM pg_constraint WHERE connamespace='public'::regnamespace AND NOT convalidated"
     ).fetchall()

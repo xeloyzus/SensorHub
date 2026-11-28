@@ -11,6 +11,10 @@ including moving `24e124725f515337` from KEH to SiS as
 and inserts a missing registration when needed. Installed baseline checksums
 remain unchanged. Ordinary startup applies this data migration once.
 
+`0003_final_device_registry.sql` applies the final 12-device placement and label
+registry by DevEUI. It updates building, label and room assignments only,
+preserving device IDs and readings.
+
 ChirpStack's PostgreSQL database and Redis are separate, vendor-managed network
 server state. Do not merge their tables into the application's schema or reset
 them to rebuild sensor telemetry.
