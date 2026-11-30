@@ -35,9 +35,9 @@ def test_inventory_quantities_match_supplied_csv():
 
 def test_fixture_uses_current_buildings_and_all_active_sensor_models():
     buildings = telemetry_fixture.list_buildings()
-    assert {building.slug for building in buildings} == {"kjolv-egelands-hus", "eoj", "arne-rettedals-hus", "sis"}
+    assert {building.slug for building in buildings} == {"kjolv-egelands-hus", "arne-rettedals-hus", "sis"}
     counts = Counter(sensor.type for building in buildings for sensor in telemetry_fixture.get_current(building.id).sensors)
-    assert counts == {"am103": 10, "am107": 4, "ct305": 3}
+    assert counts == {"am103": 12, "am107": 3, "ct305": 2}
     assert counts == telemetry_fixture.registered_sensor_counts()
     for building in buildings:
         history = telemetry_fixture.get_history(building.id, "24h")

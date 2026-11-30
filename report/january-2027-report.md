@@ -14,8 +14,8 @@ Final project report template. Fill in once the data collection period
   and 3 UG65 gateways; distinguish planned equipment from working devices.
 - Dedicated Linux PC backend and three signage screens opening the public
   dashboard URL directly using Samsung's built-in internet/URL feature in
-  KEH, EOJ, and ARK.
-- Record coverage across KEH, EOJ, ARK, and SiS, plus the final ChirpStack/
+  KEH, ARK, and SiS.
+- Record coverage across KEH, ARK, and SiS, plus the final ChirpStack/
   edge-node arrangement if deployed. The Mac Studio is outside Campus dashboard.
 
 ## 3. Findings

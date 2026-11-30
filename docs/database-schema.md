@@ -86,8 +86,8 @@ rejected by the database. All baseline constraints are validated from day one.
 Capabilities are rows, not an array stored in `sensor_models`. The inventory API
 assembles its existing `metrics` list from those rows, preserving the client
 contract. AM103 has 12 planned devices; AM107 and CT305 have zero planned units
-but retain their decoders and metric definitions. Library is inactive; KEH,
-EOJ, ARK and SiS are active. No synthetic readings or LoRaWAN AppKeys are seeded.
+but retain their decoders and metric definitions. KEH, ARK and SiS are active.
+No synthetic readings or LoRaWAN AppKeys are seeded.
 
 Room/building identify a device's **current placement**. Historical queries
 group by that current placement, not by a historical room assignment. If a

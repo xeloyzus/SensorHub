@@ -14,10 +14,9 @@ from app.schemas import (
 )
 
 _BUILDINGS = [
-    {"id": 1, "name": "Kjølv Egelands hus", "slug": "kjolv-egelands-hus", "co2": 650, "temp": 21.5, "am103": 3, "panel": True},
+    {"id": 1, "name": "Kjølv Egelands hus", "slug": "kjolv-egelands-hus", "co2": 650, "temp": 21.5, "am103": 7, "panel": True},
     {"id": 3, "name": "Arne Rettedals hus", "slug": "arne-rettedals-hus", "co2": 1150, "temp": 22.8, "am103": 2, "panel": True},
-    {"id": 4, "name": "EOJ", "slug": "eoj", "co2": 900, "temp": 22.0, "am103": 3, "panel": True},
-    {"id": 5, "name": "SiS", "slug": "sis", "co2": 750, "temp": 21.8, "am103": 2, "panel": False},
+    {"id": 5, "name": "SiS", "slug": "sis", "co2": 750, "temp": 21.8, "am103": 3, "panel": False},
 ]
 
 _rng = random.Random(42)

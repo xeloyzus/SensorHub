@@ -29,14 +29,14 @@ bash run.sh
 docker compose logs migrate
 ```
 
-The migration job must finish successfully before API/ingestion start. This
-release replaces the old migration chain with `0001_baseline.sql`. On an old
-installation run `bash run.sh --reset-database` once to discard application
-data/registry edits and install the complete baseline. Later starts preserve
-edits. Do not delete Compose volumes: ChirpStack keys and registrations are
-separate. See [database design](database-schema.md) for reset semantics.
+The migration job must finish successfully before API/ingestion start. On a
+fresh database, the current migration sequence builds on `0001_baseline.sql`.
+On an old installation run `bash run.sh --reset-database` once to discard
+application data/registry edits and install the current schema. Later starts
+preserve edits. Do not delete Compose volumes: ChirpStack keys and registrations
+are separate. See [database design](database-schema.md) for reset semantics.
 
-The baseline uses the active plan 12/0/0, activates KEH, EOJ, ARK and SiS, and
+The final registry uses the active plan 12/0/0, activates KEH, ARK and SiS, and
 registers the supplied 12 AM103 DevEUIs with their building and room assignments.
 The ChirpStack bootstrap provisions those same devices with OTAA
 credentials, an initial AppKey for new devices, and an EU868/LoRaWAN device profile.

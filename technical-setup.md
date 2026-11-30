@@ -6,7 +6,7 @@ dashboard, and signage deployment (14 Sep – 31 Dec 2026).
 ## 1. Deployment decisions
 
 The application and database run on a **dedicated Linux PC**. Three signage
-screens in KEH, EOJ, and ARK load the exposed dashboard URL through Samsung's
+screens in KEH, ARK, and SiS load the exposed dashboard URL through Samsung's
 built-in internet/URL feature.
 The Mac Studio is reserved for other work and is outside Campus dashboard.
 
@@ -54,7 +54,7 @@ decoding and historical data support remain in the application.
 
 | Equipment | Quantity | Intended placement |
 |---|---:|---|
-| Milesight AM103 | 12 | Active fleet: air quality across KEH, EOJ, ARK, and SiS |
+| Milesight AM103 | 12 | Active fleet: air quality across KEH, ARK, and SiS |
 | Milesight AM107 | 0 | Phased out; legacy data support retained |
 | Milesight CT305 | 0 | Phased out; legacy data support retained |
 | Milesight UG65 | 3 | One per major building; verify overlapping SiS coverage |
@@ -169,7 +169,7 @@ access, data refresh, and restart behaviour on the actual displays.
 - [x] Retain AM107/CT305 legacy decoding and history compatibility; neither is in the active plan.
 - [ ] Define occupancy/light metrics and energy-per-occupied-hour methodology;
   ventilation-control integration is not part of the current application.
-- [x] Add EOJ/SiS to the active database registry; archive Library without deleting its data.
+- [x] Set the active database registry to KEH, ARK, and SiS; archive inactive locations without deleting their data.
 - [x] Register the supplied 12 AM103 DevEUIs and room assignments in NanitesLab and ChirpStack.
 - [ ] Verify LoRaWAN coverage in each intended room, including SiS.
 - [ ] Agree a stable domain and exposed HTTPS route with UiS IT.

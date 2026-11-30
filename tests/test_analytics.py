@@ -7,10 +7,10 @@ from app.services import analytics_service
 
 def test_building_summary_has_evidence(telemetry_services):
 
-    summary = asyncio.run(analytics_service.get_building_summary(None, 4))
+    summary = asyncio.run(analytics_service.get_building_summary(None, 1))
 
     assert summary is not None
-    assert summary.building.name == "EOJ"
+    assert summary.building.name == "Kjølv Egelands hus"
     assert summary.co2.current is not None
     assert summary.co2.sample_count > 0
     assert summary.data_quality.sensors_with_readings > 0

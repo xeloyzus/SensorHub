@@ -1,6 +1,6 @@
 # Samsung signage URL setup
 
-Three signage screens in KEH, EOJ, and ARK display the webpage served by the
+Three signage screens in KEH, ARK, and SiS display the webpage served by the
 dedicated Linux PC. Each screen uses Samsung's built-in internet/URL feature
 to open `https://<DOMAIN>/` directly using its integrated browser. The Mac
 Studio is outside this deployment.

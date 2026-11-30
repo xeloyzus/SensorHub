@@ -1,7 +1,7 @@
 # Campus dashboard
 
 LoRaWAN sensors feed a self-hosted stack on a **dedicated Linux PC**. Three
-signage screens in KEH, EOJ, and ARK open the exposed dashboard URL directly
+signage screens in KEH, ARK, and SiS open the exposed dashboard URL directly
 using Samsung's built-in internet/URL feature. The Mac Studio is used for other
 work and is outside this deployment.
 
@@ -43,7 +43,7 @@ required. AM107 and CT305 decoders remain for historical data compatibility;
 the active deployment is 12 AM103 sensors. The previous UG65
 embedded-network-server MQTT path remains available until ChirpStack is
 provisioned and you are ready to switch the gateways.
-The active building registry covers KEH, EOJ, ARK, and SiS.
+The active building registry covers KEH, ARK, and SiS.
 
 ## Repository layout
 
@@ -176,12 +176,12 @@ refers to the screen itself. Later, change `DOMAIN`, `HTTP_PORT`, and
 
 ## Database baseline and startup
 
-The complete schema is `app/db/migrations/0001_baseline.sql`: normalized model
-capabilities and metric units/ranges, validated foreign keys, immutable device
-identity, a unique device/metric/time reading key, separate runtime accounts,
-and retention/aggregation policies. It seeds the 12 supplied AM103 DevEUIs,
-room assignments and current 12/0/0 model plan without AppKeys or fake readings.
-Library is inactive; KEH, EOJ, ARK and SiS are active.
+The schema is built by the migrations in `app/db/migrations`, starting with
+`0001_baseline.sql`: normalized model capabilities and metric units/ranges,
+validated foreign keys, immutable device identity, a unique device/metric/time
+reading key, separate runtime accounts, and retention/aggregation policies.
+The final registry seeds the 12 supplied AM103 DevEUIs and room assignments
+without AppKeys or fake readings. Only KEH, ARK and SiS are active.
 
 This is a fresh-start release. To replace an installation using the old six
 migrations, run **`bash run.sh --reset-database`** once. It discards application

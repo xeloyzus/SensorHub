@@ -20,10 +20,10 @@ from that file, not independently verified supplier specifications.
 
 | Equipment | Quantity | Unit price (NOK) | Subtotal (NOK) | Deployment role / status |
 |---|---:|---:|---:|---|
-| Milesight AM103 | 12 | 2,377 | 28,524 | Active fleet: air quality across KEH, EOJ, ARK, SiS |
+| Milesight AM103 | 12 | 2,377 | 28,524 | Active fleet: air quality across KEH, ARK, SiS |
 | GMKtec G10 Mini PC (Ryzen 5, 16GB) | 1 | 5,499 | 5,499 | Candidate Linux host for NanitesLab + ChirpStack; confirm actual host |
 | Milesight CT305 | 3 | 2,259 | 6,777 | Phased out of active deployment |
-| Milesight UG65 | 3 | 3,469 | 10,407 | Gateways in KEH, EOJ, ARK; measure SiS coverage on site |
+| Milesight UG65 | 3 | 3,469 | 10,407 | Gateways in KEH, ARK, SiS; verify coverage on site |
 | SANDISK WD Black SN7100 SSD (1TB) | 1 | 2,190 | 2,190 | CSV assigns it to the Mac Studio; project role/compatibility unresolved |
 | Samsung business signage TV (CSV: `55" 4K BE65F-H`) | 3 | 5,624 | 16,872 | One display per major building; confirm exact model/size and URL player |
 | Wall mount | 3 | 999 | 2,997 | One per display |
@@ -59,8 +59,8 @@ from that file, not independently verified supplier specifications.
    planned inventory to 12 AM103 and phases out AM107/CT305. Their decoder and
    metric definitions remain available. The pre-baseline database requires an
    explicit application-only reset; see `docs/database-schema.md`.
-6. **Buildings:** the baseline activates KEH, EOJ, ARK and SiS, with Library
-   inactive. The supplied 12 AM103 DevEUIs and room placements are seeded;
+6. **Buildings:** the final registry activates KEH, ARK and SiS. The supplied
+   12 AM103 DevEUIs and room placements are seeded;
    none are in the original hardware CSV.
 7. **Displays:** preserve the source description until the exact TV SKU and
    size are confirmed. Verify the served webpage, data refresh, and automatic

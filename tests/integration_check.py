@@ -181,14 +181,14 @@ def run():
             raise RuntimeError("Refusing to write to a non-test database")
         assert db.execute("SELECT extversion FROM pg_extension WHERE extname='timescaledb'").fetchone()
         assert db.execute("SELECT to_regclass('readings_hourly')").fetchone()[0]
-        assert db.execute("SELECT count(*) FROM schema_migrations").fetchone()[0] == 2
+        assert db.execute("SELECT count(*) FROM schema_migrations").fetchone()[0] == 4
         verify_timestamped_reports(db)
         # Keep deployment registry rows, while isolating these smoke-test sensors
         # from the seeded active fleet. This is a disposable test database.
         db.execute("UPDATE devices SET is_active = FALSE WHERE label NOT LIKE 'Integration %'")
         active = dict(db.execute("SELECT slug, id FROM buildings WHERE is_active").fetchall())
-        assert set(active) == {"kjolv-egelands-hus", "arne-rettedals-hus", "eoj", "sis"}
-        building_id = active['eoj']
+        assert set(active) == {"kjolv-egelands-hus", "arne-rettedals-hus", "sis"}
+        building_id = active['kjolv-egelands-hus']
         inventory = api('/api/sensor-models')
         planned = {'am103': 12, 'am107': 0, 'ct305': 0}
         for model in inventory:
